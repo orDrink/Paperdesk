@@ -1,0 +1,8 @@
+parameter,value,unit
+Cell capacity,3,Ah
+Effective resistance,36,mOhm
+Thermal capacitance,65,J/K
+Heat transfer conductance,0.24,W/K
+Ambient temperature,25,degC
+Initial temperature,25,degC
+Temperature limit,31,degC

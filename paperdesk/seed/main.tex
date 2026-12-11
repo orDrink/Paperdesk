@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\title{Fast charging under electrothermal constraints}
+\author{Electrothermal Methods Group}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fast charging increases heat generation and can make the cell temperature the limiting constraint. We compare a fixed-current reference with a temperature-limited charging strategy using a lumped electrothermal model for an illustrative 3 Ah lithium-ion cell. The controller reduces current when the simulated cell temperature reaches 31.0 $^{\circ}$C. Charging from 10\% to 80\% state of charge takes 18.6 min with this constraint and 14.0 min at fixed current. The comparison quantifies the time cost of thermal control for the selected model parameters.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Lithium-ion battery; fast charging; electrothermal model; temperature constraint
+
+\section{Introduction}
+Fast charging requires a balance between the current accepted by the cell and the heat rejected to the surroundings. A simplified model can isolate this balance before a study introduces temperature-dependent parameters, electrochemical transport, and pack-scale nonuniformity.
+
+This example compares charging time and cell temperature under identical initial and boundary conditions. It also illustrates how manuscript files, figures, submission documents, and revision records can be managed in the same project.
+
+\section{Methods}
+\subsection{Lumped electrothermal model}
+The model retains ohmic heat generation and convective heat loss from the general battery energy balance \cite{bernardi1985}. The lumped cell temperature $T$ satisfies
+\begin{equation}
+  C_{\mathrm{th}} \frac{\mathrm{d}T}{\mathrm{d}t}
+    = I^2R - hA(T - T_{\mathrm{amb}}),
+  \label{eq:heat}
+\end{equation}
+where $I$ is the positive charging current, $R$ is the effective resistance, $C_{\mathrm{th}}$ is the thermal capacitance, and $hA$ is the effective heat transfer conductance. State of charge is obtained by integrating the current with unit coulombic efficiency.
+
+All parameters in this demonstration are illustrative: capacity, 3 Ah; resistance, 36 m$\Omega$; thermal capacitance, 65 J/K; heat transfer conductance, 0.24 W/K; and ambient and initial temperatures, 25 $^{\circ}$C.
+
+\subsection{Charging protocols}
+The fixed-current protocol charges at 9 A. The temperature-limited protocol starts at the same current and switches to $I=\sqrt{hA(T_{\mathrm{lim}}-T_{\mathrm{amb}})/R}$ when the simulated temperature first reaches 31 $^{\circ}$C.
+
+The protocol ends at 80\% state of charge.
+
+\section{Results and discussion}
+The maximum simulated temperature is 36.6 $^{\circ}$C for the fixed-current reference and 31.0 $^{\circ}$C for temperature-limited charging. The temperature-limited protocol reaches the threshold at approximately 3.1 min and then charges at 6.32 A. Thermal control extends charging time by 4.6 min in this comparison.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.93\linewidth]{figures/charging-profile.png}
+  \caption{Charging current and cell temperature simulated from 10\% to 80\% state of charge under fixed-current and temperature-limited protocols. Each curve ends at the 80\% state-of-charge cutoff.}
+  \label{fig:charging}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Charging times and peak temperatures for the two modeled protocols.}
+  \label{tab:summary}
+  \begin{tabular}{lrr}
+    \toprule
+    Protocol & Time (min) & Peak temperature ($^{\circ}$C) \\
+    \midrule
+    Fixed 9 A & 14.0 & 36.6 \\
+    Temperature-limited & 18.6 & 31.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The result depends on the assumed resistance and thermal conductance. Tests across state of charge, temperature, and aging state would be needed before using the constraint to design a charging protocol for a particular cell.
+
+\section{Conclusions}
+In the illustrative model case, limiting peak cell temperature to 31.0 $^{\circ}$C increases the time to reach 80\% state of charge by 4.6 min. The comparison provides a baseline for evaluating more detailed models and charging constraints.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

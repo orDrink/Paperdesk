@@ -1,0 +1,3 @@
+protocol,initial_soc_pct,final_soc_pct,time_min,peak_temperature_degC
+Fixed current,10,80,14.0,36.6
+Temperature limited,10,80,18.6,31.0

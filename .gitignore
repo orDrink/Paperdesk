@@ -1,0 +1,7 @@
+/.paperdesk-workspace/
+/.paperdesk-check/
+/.paperdesk-collab-test/
+/dist/
+__pycache__/
+*.py[cod]
+.env

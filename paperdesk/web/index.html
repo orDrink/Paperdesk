@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="paperdesk-token" content="__PAPERDESK_TOKEN__">
+  <meta name="color-scheme" content="light">
+  <title>Paperdesk · 科研论文工作台</title>
+  <link rel="icon" href="/paperdesk.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><img src="/paperdesk.svg" alt=""><span>Paperdesk</span></div>
+    <nav id="stages" aria-label="论文工作流程">
+      <button data-stage="write" class="active"><i data-icon="file"></i>撰写</button>
+      <button data-stage="review"><i data-icon="git"></i>审阅</button>
+      <button data-stage="submit"><i data-icon="package"></i>投稿</button>
+      <button data-stage="revise"><i data-icon="reply"></i>返修</button>
+    </nav>
+    <div class="header-actions">
+      <button id="templatesAction" class="button plain" title="模板库"><i data-icon="book"></i><span>模板</span></button>
+      <button id="settingsAction" class="button plain" title="应用设置"><i data-icon="settings"></i><span>设置</span></button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="explorer" aria-label="项目资源管理器">
+      <button id="projectSelector" class="project-selector" aria-haspopup="dialog" title="管理论文项目"><span class="project-logo"><i data-icon="folder"></i></span><span class="project-label"><strong id="projectName">选择项目</strong><small id="projectMeta">本地工作区</small></span><i data-icon="chevrons"></i></button>
+      <section class="explorer-files">
+        <header class="panel-heading"><span>项目文件</span><div><button id="newFile" class="square" title="新建文件" aria-label="新建文件"><i data-icon="plus"></i></button><button id="uploadFile" class="square" title="上传素材" aria-label="上传素材"><i data-icon="upload"></i></button></div></header>
+        <div id="tree" class="tree"></div>
+      </section>
+      <section class="outline">
+        <header class="panel-heading"><span>文稿大纲</span><i data-icon="list"></i></header><div id="outline"></div>
+      </section>
+      <button id="gitShortcut" class="git-shortcut"><i data-icon="git"></i><span id="branchLabel">Git</span><span id="changeCount" class="change-count"></span></button>
+    </aside>
+    <main class="main" aria-label="论文编辑器">
+      <div id="editorTabs" class="editor-tabs"></div>
+      <div class="editor-toolbar" id="editorToolbar">
+        <div class="segmented" id="modes" aria-label="编辑视图">
+          <button data-mode="visual" class="active"><i data-icon="type"></i>可视编辑</button>
+          <button data-mode="source"><i data-icon="code"></i>源码</button>
+          <button data-mode="pdf"><i data-icon="eye"></i>PDF</button>
+        </div>
+        <div class="editor-actions"><button id="saveFile" class="button plain" title="保存文件 Ctrl+S"><i data-icon="save"></i><span>保存</span></button><button id="compileFile" class="button primary"><i data-icon="play"></i><span>编译 PDF</span></button></div>
+      </div>
+      <div id="writingToolbar" class="toolstrip" aria-label="论文写作工具" role="toolbar" hidden>
+        <div class="toolstrip-scroll">
+          <span class="toolbar-section-label">插入</span>
+          <span class="tool-group" aria-label="文稿结构">
+            <button class="tool-button" data-writing="paragraph" title="在当前段落后插入正文"><i data-icon="paragraph"></i>段落</button>
+            <button class="tool-button" data-writing="heading" title="插入章节或小节"><i data-icon="heading"></i>标题</button>
+          </span>
+          <span class="tool-divider" aria-hidden="true"></span>
+          <span class="tool-group" aria-label="公式、图表与引用">
+            <button class="tool-button" data-writing="math" title="插入行内、独立或编号公式"><i data-icon="equation"></i>公式</button>
+            <button class="tool-button" data-writing="figure"><i data-icon="image"></i>图片</button>
+            <button class="tool-button" data-writing="table"><i data-icon="table"></i>表格</button>
+            <button class="tool-button" data-writing="citation" title="从项目 BibTeX 文献库插入论文引用"><i data-icon="quote"></i>引用</button>
+          </span>
+          <span class="tool-divider" aria-hidden="true"></span>
+          <button class="tool-button" data-writing="more" aria-haspopup="dialog"><i data-icon="more"></i>更多</button>
+          <span id="replyToolbar" class="tool-group" aria-label="回复信工具" hidden>
+            <span class="tool-divider" aria-hidden="true"></span>
+            <button class="tool-button" data-action="reply-reference"><i data-icon="link"></i>引用正文</button>
+            <button class="tool-button" data-action="reply-sync"><i data-icon="sync"></i>同步批注</button>
+          </span>
+        </div>
+        <span id="insertAnchor" class="insert-anchor"></span>
+      </div>
+      <div id="center" class="center" tabindex="-1"><div class="empty-view">正在载入工作区…</div></div>
+    </main>
+    <aside class="side" aria-label="Agent 和协作面板">
+      <div class="side-tabs" id="sideTabs"><button data-side="agent" class="active"><i data-icon="spark"></i>Agent</button><button data-side="comments"><i data-icon="chat"></i>批注 <span id="commentCount"></span></button><button data-side="history"><i data-icon="history"></i>版本</button></div>
+      <div id="sideBody" class="side-body"></div>
+    </aside>
+  </div>
+  <footer class="statusbar"><div><i data-icon="git"></i><span id="statusBranch">本地工作区</span><span class="status-divider"></span><span id="saveStatus">正在载入</span></div><div><span id="cursorStatus"></span><span class="status-divider"></span><span id="engineStatus">LaTeX</span><span class="status-divider"></span><span>UTF-8</span></div></footer>
+  <dialog id="dialog" aria-labelledby="dialogTitle"><div id="dialogContent"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
